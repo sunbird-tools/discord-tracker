@@ -98,13 +98,13 @@
     "channel": "development",
     "platform": "win",
     "arch": "x64",
-    "version": "2.0.100825",
-    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/win/x64/2.0.100825/full.distro",
-    "sha256": "ddce36b6ca80a8d71841552589835e4bccd0dcb2e5e96cc1a77e86c5dbfb512d",
-    "size": 230097030,
-    "uploaded": "Sun, 06 Dec 2026 04:04:31 GMT",
+    "version": "2.0.100840",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/win/x64/2.0.100840/full.distro",
+    "sha256": "42e5004b371dbe9af550637d3e34f71936ceb514e058d4e834ab6c02114f7383",
+    "size": 229876809,
+    "uploaded": "Sun, 06 Dec 2026 14:57:48 GMT",
     "deltas_from": [
-      "2.0.100805"
+      "2.0.100825"
     ],
     "modules": [],
     "required_modules": []
@@ -130,13 +130,13 @@
     "channel": "development",
     "platform": "osx",
     "arch": "x64",
-    "version": "2.0.100825",
-    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/x64/2.0.100825/full.distro",
-    "sha256": "bf2c26ee68b9a3305ed9b1d4d0209b2d22a75724920a94ceb05fb2deaadcb6bb",
-    "size": 338252242,
-    "uploaded": "Sun, 06 Dec 2026 05:29:24 GMT",
+    "version": "2.0.100840",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/x64/2.0.100840/full.distro",
+    "sha256": "2b37c0899b27bf485f486ac168acadbdd6da713dedc566ebcbd4da605d0a9ca5",
+    "size": 338535796,
+    "uploaded": "Sun, 06 Dec 2026 14:43:35 GMT",
     "deltas_from": [
-      "2.0.100805"
+      "2.0.100825"
     ],
     "modules": [],
     "required_modules": []
@@ -146,13 +146,13 @@
     "channel": "development",
     "platform": "osx",
     "arch": "arm64",
-    "version": "2.0.100825",
-    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/arm64/2.0.100825/full.distro",
-    "sha256": "c162d1dbcb335e312137959e7adc26097743d1e3e0337803c893ee1bcd21a5ea",
-    "size": 312325623,
-    "uploaded": "Sun, 06 Dec 2026 05:29:07 GMT",
+    "version": "2.0.100840",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/arm64/2.0.100840/full.distro",
+    "sha256": "e3dcf4616e9785aa978c8c4607f402f88823f12197f7bbd7c700bd84ecbfac8b",
+    "size": 312514007,
+    "uploaded": "Sun, 06 Dec 2026 14:43:55 GMT",
     "deltas_from": [
-      "2.0.100805"
+      "2.0.100825"
     ],
     "modules": [],
     "required_modules": []
