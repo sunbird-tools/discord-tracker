@@ -9,6 +9,8 @@ It tracks:
 
 `track.sh` compares what it finds with `state.json`, posts one message per new channel and version (one embed per platform and arch), and the workflow commits the updated `state.json`. The first run posts a single summary instead of one message per build.
 
+When there are new builds, the workflow builds `sigscan` from [sunbird](https://github.com/sunbird-tools/sunbird)'s `main` and runs `sigscan check` on each one: the Windows exe, the macOS app binary and the Linux binary from the full distro (after checking its SHA-256 against the manifest), and `liblibdiscord_wasm_host.so` from the Android arm64 and arm32 splits. The result goes in the embed's `sigscan` field and the full output in the run log. Binaries only live on the runner for the check; nothing is uploaded or committed.
+
 ## Setup
 
 Create a webhook in the target channel (Channel settings, Integrations, Webhooks), then add its URL as a repository secret:

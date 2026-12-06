@@ -11,11 +11,32 @@ concurrency:
 jobs:
   track:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: fetch
+        run: bash track.sh
+      # sigscan comes from sunbird's main, so new builds are checked with the
+      # locators users will get next.
+      - if: steps.fetch.outputs.new != '0'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: sunbird-tools/sunbird
+          path: sunbird
+          persist-credentials: false
+      - if: steps.fetch.outputs.new != '0'
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: sunbird
+      - if: steps.fetch.outputs.new != '0'
+        working-directory: sunbird
+        run: |
+          command -v brotli >/dev/null || sudo apt-get install -y -qq brotli
+          cargo build --locked --profile dev-fast -p sigscan
+          echo "SIGSCAN=$PWD/target/dev-fast/sigscan" >> "$GITHUB_ENV"
       - env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-        run: bash track.sh
+        run: bash track.sh post
       - run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
