@@ -15,10 +15,12 @@ trap 'rm -rf "$tmp"' EXIT
 old=$(cat "$STATE" 2>/dev/null || echo '{}')
 
 # Entries whose version or hash differ from the state, grouped by channel and version.
+# $RECHECK ("all" or a key prefix like desktop/development) picks seen builds instead.
 groups() {
-   jq -c --argjson old "$old" '[to_entries[]
-      | select(($old[.key] // {} | [.version, .sha256, .version_code]) != (.value | [.version, .sha256, .version_code]))
-      | .value.previous = $old[.key].version]
+   jq -c --argjson old "$old" --arg re "${RECHECK:-}" '[to_entries[]
+      | if $re != "" then select($re == "all" or (.key | startswith($re)))
+        else select(($old[.key] // {} | [.version, .sha256, .version_code]) != (.value | [.version, .sha256, .version_code]))
+           | .value.previous = $old[.key].version end]
       | group_by(.value | [.kind, .channel, .version])' "$CURRENT"
 }
 
@@ -201,7 +203,8 @@ publish() {
       fi
       # Discord caps a message's embeds at 6000 characters in total, so each
       # sigscan field is cut to 350 and the run log holds the full output.
-      payload=$(jq -c --arg log "${GITHUB_SERVER_URL:-}/${GITHUB_REPOSITORY:-}/actions/runs/${GITHUB_RUN_ID:-}" '
+      payload=$(jq -c --arg log "${GITHUB_SERVER_URL:-}/${GITHUB_REPOSITORY:-}/actions/runs/${GITHUB_RUN_ID:-}" \
+         --arg re "${RECHECK:-}" --arg rev "${SUNBIRD_REV:-main}" '
          def mb: "\(. / 1048576 * 100 | round / 100) MB (\(.) bytes)";
          def show: if type == "array" then join(", ") else tostring end;
          def cut($n): if length > $n then .[:$n - 1] + "…" else . end;
@@ -212,9 +215,10 @@ publish() {
          | ($all | map(.missed // [] | length) | add // 0) as $missed
          | ($all | map(select(.error)) | length) as $errors
          | {
-         content: ("New Phoenix \($b.kind) build: \($b.channel) \($b.version)"
+         content: ((if $re != "" then "Recheck of Phoenix" else "New Phoenix" end)
+            + " \($b.kind) build: \($b.channel) \($b.version)"
             + if $all == [] then "" else
-               "\nsigscan: \($missed) missed, \($ok) ok across \($all | length) binaries"
+               "\nsigscan from sunbird \($rev): \($missed) missed, \($ok) ok across \($all | length) binaries"
                + (if $errors > 0 then ", \($errors) not checked" else "" end)
                + " ([log](<\($log)>))" end),
          embeds: [.[] | .key as $k | .value | {

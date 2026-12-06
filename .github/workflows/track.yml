@@ -3,6 +3,13 @@ on:
   schedule:
     - cron: '*/15 * * * *'
   workflow_dispatch:
+    inputs:
+      recheck:
+        description: 'Re-check builds already seen: "all" or a key prefix like desktop/development or android/alpha. Empty checks only new builds.'
+        default: ''
+      ref:
+        description: 'Sunbird ref to build sigscan from: a branch, tag or sha on GitHub, or a Gerrit change number (latest patchset) or refs/changes/.. ref. Unmerged changes run their code here with the webhook, so read them first.'
+        default: main
 permissions:
   contents: write
 concurrency:
@@ -12,18 +19,33 @@ jobs:
   track:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    env:
+      RECHECK: ${{ inputs.recheck }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - id: fetch
         run: bash track.sh
-      # sigscan comes from sunbird's main, so new builds are checked with the
-      # locators users will get next.
+      # sigscan comes from sunbird's main by default, so new builds are checked
+      # with the locators users will get next.
       - if: steps.fetch.outputs.new != '0'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: sunbird-tools/sunbird
-          path: sunbird
-          persist-credentials: false
+        env:
+          REF: ${{ inputs.ref || 'main' }}
+        run: |
+          url=https://github.com/sunbird-tools/sunbird
+          ref=$REF
+          if [[ $ref =~ ^[0-9]+$ ]]; then
+            url=https://review.sunbird.tools/sunbird-tools/sunbird
+            ref=$(git ls-remote "$url" "refs/changes/*/$REF/*" | awk '{ print $2 }' | grep -v meta | sort -t/ -k5 -n | tail -1)
+            [ -n "$ref" ] || { echo "::error::no Gerrit change $REF"; exit 1; }
+          elif [[ $ref == refs/changes/* ]]; then
+            url=https://review.sunbird.tools/sunbird-tools/sunbird
+          fi
+          git init -q sunbird
+          git -C sunbird fetch -q --depth=1 "$url" "$ref"
+          git -C sunbird checkout -q FETCH_HEAD
+          echo "SUNBIRD_REV=$REF ($(git -C sunbird rev-parse --short=8 HEAD))" >> "$GITHUB_ENV"
       - if: steps.fetch.outputs.new != '0'
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
@@ -37,8 +59,13 @@ jobs:
       - env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: bash track.sh post
-      - run: |
+      # The push token stays out of .git/config, where sigscan's build scripts could read it.
+      - env:
+          TOKEN: ${{ github.token }}
+        run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add state.json
-          git diff --cached --quiet || { git commit --quiet -m 'state: record new builds' && git push; }
+          git diff --cached --quiet && exit 0
+          git commit --quiet -m 'state: record new builds'
+          git push --quiet "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" HEAD:main

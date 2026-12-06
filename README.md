@@ -20,3 +20,14 @@ gh secret set DISCORD_WEBHOOK_URL -R sunbird-tools/discord-tracker
 ```
 
 Without the secret the workflow still updates `state.json` but posts nothing. Run it by hand with `gh workflow run track.yml -R sunbird-tools/discord-tracker`.
+
+## Re-checking
+
+After fixing a locator, re-run the checks on builds the tracker has already seen:
+
+```sh
+gh workflow run track.yml -R sunbird-tools/discord-tracker -f recheck=all
+gh workflow run track.yml -R sunbird-tools/discord-tracker -f recheck=desktop/development -f ref=310
+```
+
+`recheck` is `all` or a state key prefix (`desktop/canary`, `desktop/development/win`, `android/alpha`). `ref` picks the sunbird code sigscan is built from: `main` by default, any branch, tag or sha on GitHub, or a Gerrit change number (its latest patchset) or `refs/changes/..` ref fetched from review.sunbird.tools. Results post as "Recheck of ..." with the sunbird ref and commit. An unmerged change runs its code in this workflow with the webhook secret, so read it before passing its number.
