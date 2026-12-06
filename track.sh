@@ -83,40 +83,47 @@ fetch() {
    [ -z "${GITHUB_OUTPUT:-}" ] || echo "new=$new" >>"$GITHUB_OUTPUT"
 }
 
-# Prints one line summarising `sigscan check` on every binary of a build. Binaries
-# are downloaded into $tmp and deleted right after, nothing is kept or uploaded.
+# Prints a JSON array with one {name, ok, missed} or {name, error} per binary of a
+# build. Binaries are downloaded into $tmp and deleted right after, nothing is kept.
 check() {
-   local build=$1 bin=$tmp/bin out=$tmp/sigscan line="" name file pattern abi
+   local build=$1 bin=$tmp/bin out=$tmp/sigscan name file pattern abi lib
+   local -a files=() results=()
+   fail() { results+=("$(jq -nc --arg n "$1" --arg e "$2" '{name: $n, error: $e}')"); }
    rm -rf "$bin" && mkdir -p "$bin"
-   local -a files=()
    case $(jq -r .kind <<<"$build") in
       desktop)
+         name=$(jq -r '"\(.platform) \(.arch)"' <<<"$build")
          case $(jq -r .platform <<<"$build") in
             win) pattern='files/Discord*.exe' ;;
             osx) pattern='files/*.app/Contents/MacOS/*' ;;
             linux) pattern='files/bin/discord-phoenix' ;;
          esac
-         curl -fsSL --retry 2 -o "$tmp/pkg" "$(jq -r .url <<<"$build")" || { echo "download failed"; return; }
-         if [ "$(sha256sum "$tmp/pkg" | cut -d' ' -f1)" != "$(jq -r .sha256 <<<"$build")" ]; then
-            rm -f "$tmp/pkg"
-            echo "package sha256 does not match the manifest"
-            return
+         if ! curl -fsSL --retry 2 -o "$tmp/pkg" "$(jq -r .url <<<"$build")"; then
+            fail "$name" "download failed"
+         elif [ "$(sha256sum "$tmp/pkg" | cut -d' ' -f1)" != "$(jq -r .sha256 <<<"$build")" ]; then
+            fail "$name" "package sha256 does not match the manifest"
+         else
+            brotli -dc "$tmp/pkg" | tar -x -C "$bin" --wildcards "$pattern" 2>/dev/null || true
+            # The executable is the largest match (helpers sit beside it).
+            file=$(find "$bin" -type f -printf '%s\t%p\n' | sort -n | tail -1 | cut -f2)
+            if [ -n "$file" ]; then files+=("$name=$file"); else fail "$name" "no executable matching $pattern"; fi
          fi
-         brotli -dc "$tmp/pkg" | tar -x -C "$bin" --wildcards "$pattern" 2>/dev/null || true
          rm -f "$tmp/pkg"
-         # The executable is the largest match (the .app's MacOS folder can hold helpers).
-         file=$(find "$bin" -type f -printf '%s\t%p\n' | sort -n | tail -1 | cut -f2)
-         [ -n "$file" ] || { echo "no executable matching $pattern"; return; }
-         files=("$(jq -r '"\(.platform) \(.arch)"' <<<"$build")=$file")
          ;;
       android)
+         # 358207 moved most of the host into libapp.so, so both libraries are checked.
          for abi in arm64_v8a armeabi_v7a; do
-            if curl -fsSL --retry 2 -o "$tmp/split.apk" "$(jq -r .splits_url <<<"$build")config.$abi" \
-               && unzip -p "$tmp/split.apk" "lib/${abi/_/-}/liblibdiscord_wasm_host.so" >"$bin/$abi.so" 2>/dev/null; then
-               files+=("$abi=$bin/$abi.so")
-            else
-               line+="$abi: no liblibdiscord_wasm_host.so; "
+            if ! curl -fsSL --retry 2 -o "$tmp/split.apk" "$(jq -r .splits_url <<<"$build")config.$abi"; then
+               fail "$abi" "split download failed"
+               continue
             fi
+            for lib in liblibdiscord_wasm_host.so libapp.so; do
+               if unzip -p "$tmp/split.apk" "lib/${abi/_/-}/$lib" >"$bin/$abi-$lib" 2>/dev/null; then
+                  files+=("$abi $lib=$bin/$abi-$lib")
+               elif [ "$lib" = liblibdiscord_wasm_host.so ]; then
+                  fail "$abi $lib" "not in the split"
+               fi
+            done
             rm -f "$tmp/split.apk"
          done
          ;;
@@ -125,22 +132,18 @@ check() {
       name=${entry%%=*}
       file=${entry#*=}
       "$SIGSCAN" "$file" check >"$out" 2>&1 || true
+      rm -f "$file"
       echo "::group::sigscan $(jq -r '"\(.kind) \(.channel) \(.version)"' <<<"$build") $name" >&2
       cat "$out" >&2
       echo "::endgroup::" >&2
-      local ok miss
-      ok=$(grep -c '^ok ' "$out" || true)
-      miss=$(awk '/^MISS / { n = substr($0, 7, 20); sub(/ +$/, "", n); print n }' "$out" | paste -sd, -)
-      if [ -n "$miss" ]; then
-         line+="$name: MISS $miss ($ok ok); "
-      elif [ "$ok" -gt 0 ]; then
-         line+="$name: pass ($ok locators); "
-      else
-         line+="$name: failed: $(tail -1 "$out" | cut -c1-200); "
-      fi
+      results+=("$(jq -Rnc --arg n "$name" '[inputs] as $l
+         | ($l | map(select(startswith("ok "))) | length) as $ok
+         | ($l | map(select(startswith("MISS ")) | .[6:26] | sub(" +$"; ""))) as $missed
+         | if $ok + ($missed | length) == 0 then {name: $n, error: ($l | last // "no output")[:200]}
+           else {name: $n, ok: $ok, missed: $missed} end' <"$out")")
    done
    rm -rf "$bin"
-   echo "${line%; }"
+   if [ ${#results[@]} -eq 0 ]; then echo '[]'; else printf '%s\n' "${results[@]}" | jq -sc .; fi
 }
 
 post() {
@@ -192,24 +195,41 @@ publish() {
          for ((j = 0; j < $(jq length <<<"$group"); j++)); do
             build=$(jq -c ".[$j].value" <<<"$group")
             result=$(check "$build")
-            echo "$(jq -r ".[$j].key" <<<"$group"): $result"
-            group=$(jq -c --argjson j "$j" --arg r "$result" '.[$j].value.sigscan = $r' <<<"$group")
+            echo "$(jq -r ".[$j].key" <<<"$group"): $(jq -c 'map({name, ok, missed: (.missed | length?), error})' <<<"$result")"
+            group=$(jq -c --argjson j "$j" --argjson r "$result" '.[$j].value.sigscan = $r' <<<"$group")
          done
       fi
-      payload=$(jq -c '
+      # Discord caps a message's embeds at 6000 characters in total, so each
+      # sigscan field is cut to 350 and the run log holds the full output.
+      payload=$(jq -c --arg log "${GITHUB_SERVER_URL:-}/${GITHUB_REPOSITORY:-}/actions/runs/${GITHUB_RUN_ID:-}" '
          def mb: "\(. / 1048576 * 100 | round / 100) MB (\(.) bytes)";
          def show: if type == "array" then join(", ") else tostring end;
-         (.[0].value) as $b | {
-         content: "New Phoenix \($b.kind) build: \($b.channel) \($b.version)",
+         def cut($n): if length > $n then .[:$n - 1] + "…" else . end;
+         def bad: any(.sigscan[]?; .error or (.missed // [] | length) > 0);
+         (.[0].value) as $b
+         | [.[].value.sigscan[]?] as $all
+         | ($all | map(.ok // 0) | add // 0) as $ok
+         | ($all | map(.missed // [] | length) | add // 0) as $missed
+         | ($all | map(select(.error)) | length) as $errors
+         | {
+         content: ("New Phoenix \($b.kind) build: \($b.channel) \($b.version)"
+            + if $all == [] then "" else
+               "\nsigscan: \($missed) missed, \($ok) ok across \($all | length) binaries"
+               + (if $errors > 0 then ", \($errors) not checked" else "" end)
+               + " ([log](<\($log)>))" end),
          embeds: [.[] | .key as $k | .value | {
             title: $k,
             url: (.url // .splits_url),
-            color: (if (.sigscan // "") | test("MISS|fail|no |not ") then 15548997
-               elif .kind == "android" then 3066993 else 5793266 end),
-            fields: [to_entries[]
-               | select(.key != "kind" and .value != null and .value != [] and .value != "")
+            color: (if bad then 15548997 elif .kind == "android" then 3066993 else 5793266 end),
+            fields: ([to_entries[]
+               | select(.key != "kind" and .key != "sigscan" and .value != null and .value != [] and .value != "")
                | {name: .key, value: (if (.key | endswith("size")) then (.value | mb) else (.value | show) end)[:1024],
                   inline: ((.value | show | length) < 40)}]
+               + [.sigscan[]? | {name: "sigscan \(.name)", value: (
+                  if .error then "not checked: \(.error)"
+                  elif .missed == [] then "\(.ok)/\(.ok) ok"
+                  else "\(.ok)/\(.ok + (.missed | length)) ok, \(.missed | length) missed: \(.missed | join(", "))" end
+                  | cut(350))}])
          }]}' <<<"$group")
       if post "$payload"; then
          state=$(jq -c --argjson g "$group" '. + ($g | map(.value |= del(.previous, .sigscan)) | from_entries)' <<<"$state")
