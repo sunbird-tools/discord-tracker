@@ -98,13 +98,13 @@
     "channel": "development",
     "platform": "win",
     "arch": "x64",
-    "version": "2.0.100840",
-    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/win/x64/2.0.100840/full.distro",
-    "sha256": "42e5004b371dbe9af550637d3e34f71936ceb514e058d4e834ab6c02114f7383",
-    "size": 229876809,
-    "uploaded": "Sun, 06 Dec 2026 14:57:48 GMT",
+    "version": "2.0.100844",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/win/x64/2.0.100844/full.distro",
+    "sha256": "b9bdec852c07ca3db3d182e3e1ef28f7bda564cfc50fd8d40f883810a2eb4f8b",
+    "size": 230169201,
+    "uploaded": "Sun, 06 Dec 2026 20:04:45 GMT",
     "deltas_from": [
-      "2.0.100825"
+      "2.0.100840"
     ],
     "modules": [],
     "required_modules": []
