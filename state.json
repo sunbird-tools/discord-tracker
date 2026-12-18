@@ -4,13 +4,13 @@
     "channel": "canary",
     "platform": "win",
     "arch": "x64",
-    "version": "2.0.101987",
-    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.101987/full.distro",
-    "sha256": "8bb06ffe1a51dc767906ceb25ce489a370a0ab3143854a4a711d86217a1ef66f",
-    "size": 243673880,
-    "uploaded": "Fri, 18 Dec 2026 13:36:59 GMT",
+    "version": "2.0.102020",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.102020/full.distro",
+    "sha256": "86eaf173d6e0847827c704aee7fb38df7efcfe98db6eee73639d74abf2fbe220",
+    "size": 244034092,
+    "uploaded": "Fri, 18 Dec 2026 20:35:59 GMT",
     "deltas_from": [
-      "2.0.101984"
+      "2.0.102000"
     ],
     "modules": [],
     "required_modules": []
@@ -20,13 +20,13 @@
     "channel": "canary",
     "platform": "win",
     "arch": "arm64",
-    "version": "2.0.101987",
-    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.101987/full.distro",
-    "sha256": "1120e256d90bb4b1916b7ed99f7514a600e8f0132abf2ae6feaaba2c5b6fe435",
-    "size": 226179859,
-    "uploaded": "Fri, 18 Dec 2026 13:37:13 GMT",
+    "version": "2.0.102020",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.102020/full.distro",
+    "sha256": "3a29059f23801e4af8466a69f0cf308aa84b06b208e18b1c79740af375e2e537",
+    "size": 226636162,
+    "uploaded": "Fri, 18 Dec 2026 20:35:14 GMT",
     "deltas_from": [
-      "2.0.101984"
+      "2.0.102000"
     ],
     "modules": [],
     "required_modules": []
@@ -36,13 +36,13 @@
     "channel": "canary",
     "platform": "osx",
     "arch": "x64",
-    "version": "2.0.101987",
-    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.101987/full.distro",
-    "sha256": "a06439a7097227621bf94d4d6f3aa4307b982dcf149a6fa2f1614be8e5a2cd83",
-    "size": 349287278,
-    "uploaded": "Fri, 18 Dec 2026 13:34:45 GMT",
+    "version": "2.0.102020",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.102020/full.distro",
+    "sha256": "4cb2bc42b249cd74dcb4adc092fd469c87d492dacc229fd03cbe83b5d2a5cec1",
+    "size": 349510724,
+    "uploaded": "Fri, 18 Dec 2026 20:33:07 GMT",
     "deltas_from": [
-      "2.0.101984"
+      "2.0.102000"
     ],
     "modules": [],
     "required_modules": []
@@ -52,13 +52,13 @@
     "channel": "canary",
     "platform": "osx",
     "arch": "arm64",
-    "version": "2.0.101987",
-    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.101987/full.distro",
-    "sha256": "13b181b57439b6c648424b807cabb09b10d3c2ea3ff441d115a96378d68d4798",
-    "size": 323677299,
-    "uploaded": "Fri, 18 Dec 2026 13:34:17 GMT",
+    "version": "2.0.102020",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.102020/full.distro",
+    "sha256": "5042a91c08e0700beb053162f4504406eef6646d34927470f90aa414a2071946",
+    "size": 323837388,
+    "uploaded": "Fri, 18 Dec 2026 20:32:46 GMT",
     "deltas_from": [
-      "2.0.101984"
+      "2.0.102000"
     ],
     "modules": [],
     "required_modules": []
@@ -68,13 +68,13 @@
     "channel": "canary",
     "platform": "linux",
     "arch": "x64",
-    "version": "2.0.101987",
-    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.101987/full.distro",
-    "sha256": "608f5dfc38ac99b63975b3dbd36db859508c77e53ea0ffcda508bbf3ef040c86",
-    "size": 354166153,
-    "uploaded": "Fri, 18 Dec 2026 13:30:12 GMT",
+    "version": "2.0.102020",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102020/full.distro",
+    "sha256": "a36505129f89abc330467f8b60557d1c88be6c7ddd640269020aa366e27ea538",
+    "size": 354368237,
+    "uploaded": "Fri, 18 Dec 2026 20:28:02 GMT",
     "deltas_from": [
-      "2.0.101984"
+      "2.0.102000"
     ],
     "modules": [],
     "required_modules": []
@@ -90,10 +90,10 @@
   "android/stable": {
     "kind": "android",
     "channel": "stable",
-    "version_code": 358015,
-    "version": "358.15",
-    "base_size": 71743477,
-    "splits_url": "https://tracker.vendetta.rocks/tracker/download/358015/"
+    "version_code": 359020,
+    "version": "359.20",
+    "base_size": 72136631,
+    "splits_url": "https://tracker.vendetta.rocks/tracker/download/359020/"
   },
   "android/alpha": {
     "kind": "android",
@@ -268,13 +268,13 @@
     "channel": "stable",
     "platform": "win",
     "arch": "x64",
-    "version": "2.0.101652",
-    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/win/x64/2.0.101652/full.distro",
-    "sha256": "37705f6d8f3443f8824a8a745a30a50ba896f7043ea3eb25be118a285b93f328",
-    "size": 219673938,
-    "uploaded": "Mon, 14 Dec 2026 19:22:59 GMT",
+    "version": "2.0.101989",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/win/x64/2.0.101989/full.distro",
+    "sha256": "4872f0c8317f39320c6374387dd04417b77ea5ba38b9755d575bc2268393d9cb",
+    "size": 231400509,
+    "uploaded": "Fri, 18 Dec 2026 13:54:35 GMT",
     "deltas_from": [
-      "2.0.101321"
+      "2.0.101652"
     ],
     "modules": [],
     "required_modules": []
@@ -284,13 +284,13 @@
     "channel": "stable",
     "platform": "win",
     "arch": "arm64",
-    "version": "2.0.101652",
-    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/win/arm64/2.0.101652/full.distro",
-    "sha256": "29538e782363626af61aa04d41b2cbfa341f64a6ec6f3e5bf25a9728143fd1d3",
-    "size": 206566561,
-    "uploaded": "Mon, 14 Dec 2026 19:12:33 GMT",
+    "version": "2.0.101989",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/win/arm64/2.0.101989/full.distro",
+    "sha256": "788ca28a140e1a2b79c743b6d0bf0562ac948af5232cabecc4b4b7cf1d3b8550",
+    "size": 216764965,
+    "uploaded": "Fri, 18 Dec 2026 13:55:15 GMT",
     "deltas_from": [
-      "2.0.101321"
+      "2.0.101652"
     ],
     "modules": [],
     "required_modules": []
@@ -300,13 +300,13 @@
     "channel": "stable",
     "platform": "osx",
     "arch": "x64",
-    "version": "2.0.101652",
-    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/osx/x64/2.0.101652/full.distro",
-    "sha256": "79ad85fcc579b68a5c0345f4f8d6028380632f56a20d424d044518c353a3b616",
-    "size": 320691548,
-    "uploaded": "Mon, 14 Dec 2026 19:15:16 GMT",
+    "version": "2.0.101989",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/osx/x64/2.0.101989/full.distro",
+    "sha256": "7f22d136a5e65ec9f1852b04aceb8c3fe6d7969901b2149b973eaa6c9c04e1f8",
+    "size": 333103406,
+    "uploaded": "Fri, 18 Dec 2026 13:52:59 GMT",
     "deltas_from": [
-      "2.0.101321"
+      "2.0.101652"
     ],
     "modules": [],
     "required_modules": []
@@ -316,13 +316,13 @@
     "channel": "stable",
     "platform": "osx",
     "arch": "arm64",
-    "version": "2.0.101652",
-    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/osx/arm64/2.0.101652/full.distro",
-    "sha256": "d92a1b7876cbd16f6d8b67c143783d39511862d5490fb4c549039a0d363b8c97",
-    "size": 299143814,
-    "uploaded": "Mon, 14 Dec 2026 19:09:29 GMT",
+    "version": "2.0.101989",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/osx/arm64/2.0.101989/full.distro",
+    "sha256": "1cf1387c7230442bb59565cc117f92edd3484f825f422bd0a57648fb0ee0205a",
+    "size": 307369687,
+    "uploaded": "Fri, 18 Dec 2026 13:51:57 GMT",
     "deltas_from": [
-      "2.0.101321"
+      "2.0.101652"
     ],
     "modules": [],
     "required_modules": []
@@ -332,13 +332,13 @@
     "channel": "stable",
     "platform": "linux",
     "arch": "x64",
-    "version": "2.0.101652",
-    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.101652/full.distro",
-    "sha256": "517779a5488151314e0a28b02376509be896c05ecbfe235fd062693bf91a64dd",
-    "size": 327182545,
-    "uploaded": "Mon, 14 Dec 2026 19:08:15 GMT",
+    "version": "2.0.101989",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.101989/full.distro",
+    "sha256": "8db3777b002af772e2d6240ce61cb8360a52ab2f3bd8ba2e8caeed51e3862a6e",
+    "size": 336413424,
+    "uploaded": "Fri, 18 Dec 2026 13:48:53 GMT",
     "deltas_from": [
-      "2.0.101321"
+      "2.0.101652"
     ],
     "modules": [],
     "required_modules": []
