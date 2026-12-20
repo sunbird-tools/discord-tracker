@@ -82,10 +82,10 @@
   "android/beta": {
     "kind": "android",
     "channel": "beta",
-    "version_code": 359121,
-    "version": "359.21",
-    "base_size": 72128479,
-    "splits_url": "https://tracker.vendetta.rocks/tracker/download/359121/"
+    "version_code": 359123,
+    "version": "359.23",
+    "base_size": 72140767,
+    "splits_url": "https://tracker.vendetta.rocks/tracker/download/359123/"
   },
   "android/stable": {
     "kind": "android",
