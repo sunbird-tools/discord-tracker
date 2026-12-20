@@ -90,10 +90,10 @@
   "android/stable": {
     "kind": "android",
     "channel": "stable",
-    "version_code": 359020,
-    "version": "359.20",
-    "base_size": 72136631,
-    "splits_url": "https://tracker.vendetta.rocks/tracker/download/359020/"
+    "version_code": 359024,
+    "version": "359.24",
+    "base_size": 72140727,
+    "splits_url": "https://tracker.vendetta.rocks/tracker/download/359024/"
   },
   "android/alpha": {
     "kind": "android",
