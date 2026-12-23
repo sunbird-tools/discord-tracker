@@ -98,10 +98,10 @@
   "android/alpha": {
     "kind": "android",
     "channel": "alpha",
-    "version_code": 360211,
-    "version": "360.11",
+    "version_code": 361202,
+    "version": "361.2",
     "base_size": null,
-    "splits_url": "https://tracker.vendetta.rocks/tracker/download/360211/"
+    "splits_url": "https://tracker.vendetta.rocks/tracker/download/361202/"
   },
   "desktop/development/win/x64": {
     "kind": "desktop",
