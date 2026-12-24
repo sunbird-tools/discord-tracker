@@ -4,13 +4,13 @@
     "channel": "canary",
     "platform": "win",
     "arch": "x64",
-    "version": "2.0.102201",
-    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.102201/full.distro",
-    "sha256": "38f9480f4a765b8a65fc36d8f66f92257926b51142893738f57b78f23a9413be",
-    "size": 247803745,
-    "uploaded": "Thu, 24 Dec 2026 11:00:39 GMT",
+    "version": "2.0.102203",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.102203/full.distro",
+    "sha256": "6ef9cb9449e274b186c64fc8dfb91b5d6d70e79dcd0b83f775f5ee72e3c3d78f",
+    "size": 248011092,
+    "uploaded": "Thu, 24 Dec 2026 16:52:17 GMT",
     "deltas_from": [
-      "2.0.102200"
+      "2.0.102202"
     ],
     "modules": [],
     "required_modules": []
@@ -20,13 +20,13 @@
     "channel": "canary",
     "platform": "win",
     "arch": "arm64",
-    "version": "2.0.102201",
-    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.102201/full.distro",
-    "sha256": "dae9c242b88a2c14630c74884f5b5d60c61a83acc06600007bb00a0246962bf5",
-    "size": 229958792,
-    "uploaded": "Thu, 24 Dec 2026 10:57:36 GMT",
+    "version": "2.0.102203",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.102203/full.distro",
+    "sha256": "ee9ddcb2b9eddbf8cca6ff4ba16c2d8c62b98f15d3b5d58bd6310008df1246d4",
+    "size": 230237517,
+    "uploaded": "Thu, 24 Dec 2026 16:50:26 GMT",
     "deltas_from": [
-      "2.0.102200"
+      "2.0.102202"
     ],
     "modules": [],
     "required_modules": []
@@ -36,13 +36,13 @@
     "channel": "canary",
     "platform": "osx",
     "arch": "x64",
-    "version": "2.0.102201",
-    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.102201/full.distro",
-    "sha256": "40a2d26205e76decd352db16aa714748c8b97bdcd5f7f2358d0b373244838c18",
-    "size": 352620549,
-    "uploaded": "Thu, 24 Dec 2026 10:56:20 GMT",
+    "version": "2.0.102203",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.102203/full.distro",
+    "sha256": "5a2ede2cddf555c4e55563bd905e90ae5e28946cddebb705d019f81309ee5b8d",
+    "size": 352638893,
+    "uploaded": "Thu, 24 Dec 2026 16:49:19 GMT",
     "deltas_from": [
-      "2.0.102200"
+      "2.0.102202"
     ],
     "modules": [],
     "required_modules": []
@@ -52,13 +52,13 @@
     "channel": "canary",
     "platform": "osx",
     "arch": "arm64",
-    "version": "2.0.102201",
-    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.102201/full.distro",
-    "sha256": "e2a72c2942115e9eb788e365f4c99cd0871f962b20adff3d2ec419e6ab3f660c",
-    "size": 326695887,
-    "uploaded": "Thu, 24 Dec 2026 10:55:19 GMT",
+    "version": "2.0.102203",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.102203/full.distro",
+    "sha256": "87ac7f37d681f9fc52db3b714064de6b339ae8eac628ae23e26eaec22245955a",
+    "size": 326767909,
+    "uploaded": "Thu, 24 Dec 2026 16:47:49 GMT",
     "deltas_from": [
-      "2.0.102200"
+      "2.0.102202"
     ],
     "modules": [],
     "required_modules": []
@@ -68,13 +68,13 @@
     "channel": "canary",
     "platform": "linux",
     "arch": "x64",
-    "version": "2.0.102201",
-    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102201/full.distro",
-    "sha256": "bfd6df6ae915f05e478d9a87450b31549b11fbd13bd0792c2419e463cc9804f1",
-    "size": 356649918,
-    "uploaded": "Thu, 24 Dec 2026 10:51:49 GMT",
+    "version": "2.0.102203",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102203/full.distro",
+    "sha256": "223dade69d6cde0b8b6d724815ba808d44a99b64837258235f75feb18e9f6d76",
+    "size": 356887010,
+    "uploaded": "Thu, 24 Dec 2026 16:43:54 GMT",
     "deltas_from": [
-      "2.0.102200"
+      "2.0.102202"
     ],
     "modules": [],
     "required_modules": []
@@ -332,13 +332,13 @@
     "channel": "stable",
     "platform": "linux",
     "arch": "x64",
-    "version": "2.0.102170",
-    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.102170/full.distro",
-    "sha256": "deaa23ebb9bb86e46d3d02751051ce7ac01cc5a94f564ff36e528914309ffeef",
-    "size": 336407189,
-    "uploaded": "Wed, 23 Dec 2026 15:26:18 GMT",
+    "version": "2.0.102204",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.102204/full.distro",
+    "sha256": "5c07dec9a82f8b5510b1d90e95fb71ce053b2c0067a0a7b23f3b4768f601a46b",
+    "size": 336526502,
+    "uploaded": "Thu, 24 Dec 2026 16:49:04 GMT",
     "deltas_from": [
-      "2.0.101989"
+      "2.0.102170"
     ],
     "modules": [],
     "required_modules": []
