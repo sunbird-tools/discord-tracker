@@ -4,13 +4,13 @@
     "channel": "canary",
     "platform": "win",
     "arch": "x64",
-    "version": "2.0.102361",
-    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.102361/full.distro",
-    "sha256": "edf4ff4eb7b643dcc147eaf73af88814e728ef7997c8d44c9f538476441243de",
-    "size": 259322324,
-    "uploaded": "Sat, 02 Jan 2027 04:52:37 GMT",
+    "version": "2.0.102365",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.102365/full.distro",
+    "sha256": "995b76d1609bdece6007296005a8b311b7ccbc3abac058f3af4fed7db05b1848",
+    "size": 259813373,
+    "uploaded": "Sat, 02 Jan 2027 11:39:02 GMT",
     "deltas_from": [
-      "2.0.102360"
+      "2.0.102364"
     ],
     "modules": [],
     "required_modules": []
@@ -20,13 +20,13 @@
     "channel": "canary",
     "platform": "win",
     "arch": "arm64",
-    "version": "2.0.102361",
-    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.102361/full.distro",
-    "sha256": "c239444a21c0570e4998f7d6c6b963149678a3081430e181e1ce544841dc3ce0",
-    "size": 240818334,
-    "uploaded": "Sat, 02 Jan 2027 04:51:14 GMT",
+    "version": "2.0.102365",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.102365/full.distro",
+    "sha256": "11c0c28d7f1a93d1535daa93e78ed6a9ceef060fed196528f875005af7b61a4d",
+    "size": 241190069,
+    "uploaded": "Sat, 02 Jan 2027 11:37:06 GMT",
     "deltas_from": [
-      "2.0.102360"
+      "2.0.102364"
     ],
     "modules": [],
     "required_modules": []
@@ -36,13 +36,13 @@
     "channel": "canary",
     "platform": "osx",
     "arch": "x64",
-    "version": "2.0.102361",
-    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.102361/full.distro",
-    "sha256": "c5a6e94e5a10ac00515d4d360fa4ea7740ba682e933ffb5596afac40b7bcbc5f",
-    "size": 363595513,
-    "uploaded": "Sat, 02 Jan 2027 04:49:51 GMT",
+    "version": "2.0.102365",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.102365/full.distro",
+    "sha256": "60ba6ca0aa922f855a234e6cc3fca76d966eec39f0fa5fa4838f131da550cf0f",
+    "size": 364722733,
+    "uploaded": "Sat, 02 Jan 2027 11:36:00 GMT",
     "deltas_from": [
-      "2.0.102360"
+      "2.0.102364"
     ],
     "modules": [],
     "required_modules": []
@@ -52,13 +52,13 @@
     "channel": "canary",
     "platform": "osx",
     "arch": "arm64",
-    "version": "2.0.102361",
-    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.102361/full.distro",
-    "sha256": "7bfcb62e9787b18691276416cae041bfa822422b894e9a020aebd8432579600c",
-    "size": 336481295,
-    "uploaded": "Sat, 02 Jan 2027 04:48:42 GMT",
+    "version": "2.0.102365",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.102365/full.distro",
+    "sha256": "5ab211486af357f56a2d294eccd4643f24f7c0a4605efc08ce66f8f9ee3f6de8",
+    "size": 336905806,
+    "uploaded": "Sat, 02 Jan 2027 11:35:04 GMT",
     "deltas_from": [
-      "2.0.102360"
+      "2.0.102364"
     ],
     "modules": [],
     "required_modules": []
@@ -68,13 +68,13 @@
     "channel": "canary",
     "platform": "linux",
     "arch": "x64",
-    "version": "2.0.102361",
-    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102361/full.distro",
-    "sha256": "2841254dc90ec35d5a20a0a3f3f18615bde876da8eafc777233e5fd538822115",
-    "size": 367377256,
-    "uploaded": "Sat, 02 Jan 2027 04:44:49 GMT",
+    "version": "2.0.102365",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102365/full.distro",
+    "sha256": "305efb04ca6be99341d00f5f512ee0662b69c355170930d57c613b1b471d5749",
+    "size": 367887783,
+    "uploaded": "Sat, 02 Jan 2027 11:31:19 GMT",
     "deltas_from": [
-      "2.0.102360"
+      "2.0.102364"
     ],
     "modules": [],
     "required_modules": []
@@ -98,10 +98,10 @@
   "android/alpha": {
     "kind": "android",
     "channel": "alpha",
-    "version_code": 361212,
-    "version": "361.12",
-    "base_size": 73662862,
-    "splits_url": "https://tracker.vendetta.rocks/tracker/download/361212/"
+    "version_code": 361213,
+    "version": "361.13",
+    "base_size": 73712014,
+    "splits_url": "https://tracker.vendetta.rocks/tracker/download/361213/"
   },
   "desktop/development/win/x64": {
     "kind": "desktop",
